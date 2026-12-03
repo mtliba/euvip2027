@@ -1,0 +1,67 @@
+import type { EditionConfig } from '@/lib/types'
+
+/**
+ * ONE FILE TO EDIT FIRST.
+ * Everything that identifies this edition lives here. Page content lives in src/content/.
+ * Empty strings / null mean "not known yet": the site shows "To be announced" instead.
+ */
+const edition: EditionConfig = {
+  number: 15,
+  year: 2027,
+  seriesName: 'European Conference on Visual Information Processing',
+  city: 'Paris',
+  country: 'France',
+
+  startDate: null, // e.g. '2027-09-27'
+  endDate: null, // e.g. '2027-09-30'
+  localTimeLabel: 'local time (Paris)',
+
+  hosts: [{ label: 'Université Sorbonne Paris Nord', href: 'https://www.univ-spn.fr/' }],
+  venue: null, // e.g. { name: '...', place: 'City, Country', description: '...', mapQuery: '...' }
+
+  siteUrl: 'https://euvip2027.github.io',
+  seriesUrl: 'https://euvip.github.io',
+  contactEmail: '',
+  socials: [], // e.g. [{ label: 'LinkedIn', href: 'https://www.linkedin.com/company/...' }]
+
+  links: {
+    registration: '',
+    submission: '', // e.g. 'https://cmt3.research.microsoft.com/EUVIP2027'
+    travelSupport: '',
+  },
+
+  hero: {
+    video: '', // '/media/hero.mp4' — short loop, muted, ~10–30 s, 1920×1080, < 8 MB
+    image: '', // '/media/hero.jpg' — also used as the video poster
+    credit: null, // { label: '©Photographer', href: 'https://source', title: 'Source title' }
+  },
+
+  pages: {
+    committee: true,
+    speakers: true,
+    calls: true,
+    specialSessions: true,
+    authors: true,
+    programme: true,
+    attend: true,
+    contact: true,
+    sponsors: true,
+    awards: false, // switch on after the conference
+  },
+
+  banners: {
+    committee: '/media/banners/committee.jpg',
+    speakers: '/media/banners/speakers.jpg',
+    calls: '/media/banners/calls.jpg',
+    specialSessions: '/media/banners/special-session.jpg',
+    authors: '/media/banners/information.jpg',
+    programme: '/media/banners/program.jpg',
+    attend: '/media/banners/announced-soon.jpg',
+    contact: '/media/banners/contact.jpg',
+    sponsors: '/media/banners/sponsors.jpg',
+    awards: '/media/banners/awards.jpg',
+    tba: '/media/banners/announced-soon.jpg',
+  },
+}
+
+export default edition
