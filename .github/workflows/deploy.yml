@@ -25,10 +25,14 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm run build
-        # Served from a sub-path (https://<org>.github.io/<repo>/)? Uncomment the two lines below.
-        # env:
-        #   NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+        env:
+          # Address GitHub Pages gives this repository: no sub-path for <org>.github.io or a custom
+          # domain, /<repo> for any other repository (e.g. https://user.github.io/euvip2027/).
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

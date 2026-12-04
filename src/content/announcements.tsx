@@ -17,7 +17,7 @@ import type { Announcement } from '@/lib/types'
  */
 export const announcements: Announcement[] = [
   {
-    date: '2026-12-03', // TODO: set to the day the site goes public
+    date: '2026-12-04',
     body: (
       <>
         The 15th edition of EUVIP will take place in Paris, France, in 2027, hosted by Université Sorbonne Paris

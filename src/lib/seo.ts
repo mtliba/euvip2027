@@ -8,11 +8,13 @@ function normalizeOrigin(input: string): string {
 
 /** Origin of the deployed site. NEXT_PUBLIC_SITE_URL overrides edition.config.ts. */
 export function getSiteOrigin(): string {
-  return normalizeOrigin(process.env.NEXT_PUBLIC_SITE_URL || edition.siteUrl || 'https://example.org')
+  return new URL(normalizeOrigin(process.env.NEXT_PUBLIC_SITE_URL || edition.siteUrl || 'https://example.org')).origin
 }
 
+/** Origin + base path, so relative metadata URLs (Open Graph image…) resolve inside the site. */
 export function getMetadataBase(): URL {
-  return new URL(getSiteOrigin())
+  const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '')
+  return new URL(`${getSiteOrigin()}${base}/`)
 }
 
 export function absoluteUrl(pathname: string): string {
